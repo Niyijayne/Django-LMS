@@ -1,0 +1,120 @@
+{% extends "lms/lecturer/base.html" %}
+{% block title %}Lecturer Dashboard{% endblock %}
+    {% block content %}
+        {% load static %}
+
+
+        <section id="intro" class="dashboard-section">
+            <div class="container-lg">
+                <div class="row justify-content-center align-items-center">
+                    <div class="col-md-5 text-center text-md-start">
+                        <h1>
+                            <div class="display-2" text="#212529"> Welcome back</div>
+                            <div class="display-5 text-muted">{{ request.user.get_full_name|default:request.user.username }}</div>
+                        </h1>
+                        <a href="#courseOfferings" class="btn btn-lg">Your Courses</a>
+                    </div>
+
+                    <div class="col-md-5 text-center d-none d-md-block">
+                        <img class="img-fluid" src="{% static '/lms/images/white_logo.png' %}" alt="Dalewares College Logo" height="40" class="me-2">
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section id="summary" class="dashboard-section mt-5 bg-light">
+            <!-- Summary cards -->
+            <div class="text-center">
+                <h2 class="section-title">Stats</h2>
+            </div>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body">
+                            <small class="text-muted">My Courses</small>
+                            <h3 class="fw-bold">{{ total_courses }}</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body">
+                            <small class="text-muted">Total Students</small>
+                            <h3 class="fw-bold">{{ total_students }}</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body">
+                            <small class="text-muted">Materials Uploaded</small>
+                            <h3 class="fw-bold">{{ total_materials }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="courseOfferings" class="dashboard-section">
+            <!-- Course Offerings -->
+            <div class="text-center">
+                <h2 class="section-title">My Courses</h2>
+            </div>
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    {% if course_offerings %}
+                        <div class="row g-3">
+                    {% for offering in course_offerings %}
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100 border">
+                                <div class="card-body d-flex flex-column">
+                                    <h6 class="fw-bold mb-1">
+                                        {{ offering.course.title }}
+                                    </h6>
+
+                                    <small class="text-muted mb-2">
+                                        {{ offering.course.code }}
+                                    </small>
+
+                                    <p class="small text-muted mb-3">
+                                        {{ offering.session.session }} <br>
+                                        {{ offering.get_semester_display }}
+                                    </p>
+
+                                    <!-- Action buttons -->
+                                    <div class="mt-auto d-grid gap-2">
+                                        <a href="{% url 'lms:lecturer_course_materials' offering.id %}" class="btn btn-sm mt-2">
+                                            View Materials
+                                        </a>
+
+                                        <a href="{% url 'lms:lecturer_upload_material' offering.id %}" class="btn btn-sm mt-2">
+                                            Upload Material
+                                        </a>
+
+                                        <a href="{% url 'lms:lecturer_course_results' offering.id %}" class="btn btn-sm mt-2">
+                                            Manage Results
+                                        </a>    
+                                    </div>  
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4 text-muted">
+                        No course offerings assigned for the current session.
+                    </div> 
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+      
+
+
+        
+    {% endblock %}
+
+    

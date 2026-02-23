@@ -1,0 +1,77 @@
+{% extends "lms/admin/base.html" %}
+    {% block title %}User Management{% endblock %}
+    {% block content %}
+        <div class="container-fluid">
+            <h3 class="mb-4">System Users</h3>
+            <div class="card mb-4">
+            <div class="card-body">
+                <h5>Add Users</h5>
+                <form method=”POST”>
+                {% csrf_token %}
+
+                <input name="username" type="text" class="form-control mb-2" placeholder="Username" required>
+                <input name="email" type="email" class="form-control mb-2" placeholder="Email" required>
+                <input name="password" type="password" class="form-control mb-2" placeholder="Password" required>
+
+                <select name="role" class="form-select mb-3" required>
+                    <option value="student">Student</option>
+                    <option value="lecturer">Lecturer</option>
+                    <option value="admin">Admin</option>
+                </select>
+
+                <!--Student only fields-->
+                <input name="full_name" type="text" class="form-control mb-2" placeholder="Full Name" required>
+                <input name="matric_number" type="number" class="form-control mb-2" placeholder="Matriculation Number" required>
+
+                <select name="department" class="form-select mb-3" required>
+                    {% for dept in departments %}
+                        <option value="{{ dept.id }}">{{ dept.name }}</option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit" class="btn btn-primary">Create User</button>
+            </form>
+            </div>
+        </div>
+
+
+            <div class="card">
+                <div class="card-body">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for user in users %}
+                            <tr>
+                                <td>{{ user.username }}</td>
+                                <td>{{ user.email }}</td>
+                                <td>
+                                    {% if user.is_superuser %}
+                                        Admin
+                                    {% elif user.is_staff %}
+                                        Lecturer
+                                    {% else %}
+                                        Student
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+
+                           <tr>
+                                <td colspan="3">No users found</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+{% endblock %}
+
+

@@ -1,0 +1,82 @@
+{% extends "lms/admin/base.html" %}
+{% load static %}
+{% block content %}
+
+    <div class="container-fluid py-4">
+
+        <h4 class="fw-bold mb-4">Admin Dashboard</h4>
+
+        <section id="intro" class="dashboard-section">
+            <div class="container-lg">
+                <div class="row justify-content-center align-items-center">
+                    <div class="col-md-5 text-center text-md-start">
+                        <h1>
+                            <div class="display-2" text="#212529"> Welcome back</div>
+                            <div class="display-5 text-muted">{{ request.user.get_full_name|default:request.user.username }}</div>
+                        </h1>
+                        <a href="{% url 'lms:admin_course_offerings' %}" class="btn btn-lg">Manage Courses</a>
+                    </div>
+
+                    <div class="col-md-5 text-center d-none d-md-block">
+                        <img class="img-fluid" src="{% static '/lms/images/white_logo.png' %}" alt="Dalewares College Logo" height="40" class="me-2">
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <small class="text-muted">Total Students</small>
+                        <h3>{{ total_students }}</h3>
+                        <a href="{% url 'lms:admin_users' %}" class="btn btn-primary btn-sm">Manage Students</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <small class="text-muted">Total Lecturers</small>
+                        <h3>{{ total_lecturers }}</h3>
+                        <a href="{% url 'lms:admin_users' %}" class="btn btn-primary btn-sm">Manage Lecturers</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <small class="text-muted">Total Courses</small>
+                        <h3>{{ total_courses }}</h3>
+                        <a href="{% url 'lms:admin_courses' %}" class="btn btn-primary btn-sm">Manage Courses</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <small class="text-muted">Academic Sessions</small>
+                        <h3>{{ total_sessions }}</h3>
+                        <a href="{% url 'lms:admin_sessions' %}" class="btn btn-primary btn-sm">Manage Sessions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Course Offerings</h5>
+                    <p>View all course offerings with assigned lecturers and sessions.</p>
+                    <a href="{% url 'lms:admin_course_offerings' %}" class="btn btn-primary btn-sm">Manage Offerings</a>
+            </div>
+        </div>
+
+        
+
+    </div>
+{% endblock %}

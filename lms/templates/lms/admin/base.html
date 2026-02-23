@@ -1,0 +1,110 @@
+<html lang="en">
+    <head>  
+        {% load static %}
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width", initial-scale="1.0">
+        <title>{% block title %}Admin Dashboard{% endblock %}</title>
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+        <style>
+            body {
+                min-height: 100vh;
+            }
+            .sidebar {
+                width: 250px;
+                background: #6e0202;
+            }
+            .sidebar a {
+                color: #fff;
+                text-decoration: none;
+            }
+            .sidebar a:hover {
+                background: rgba(255,255,255,0.15);
+            }
+
+
+
+        </style>
+    </head>
+
+    <body>
+        <div class="d-flex">
+            <!--Sidebar-->
+            <div class="sidebar p-3">
+                <h5 class="text-white mb-4">DLMS | Admin</h5>
+                <ul class="nav flex-column gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'lms:admin_dashboard' %}">
+                            <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'lms:admin_users' %}">
+                            <i class="bi bi-people me-2"></i> Users
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'lms:admin_courses' %}">
+                            <i class="bi bi-journal-bookmark me-2"></i> Courses
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'lms:admin_sessions' %}">
+                            <i class="bi bi-calendar-event me-2"></i> Sessions
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'lms:admin_announcements' %}">
+                            <i class="bi bi-megaphone"></i> Announcements
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'lms:admin_course_offerings' %}">
+                            <i class="bi bi-mortarboard"></i> Course Offerings
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'lms:admin_departments' %}">
+                            <i class="bi bi-buildings"></i> Departments
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'lms:admin_support_requests' %}">
+                            <i class="bi bi-headset"></i> Student Support
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="{% url 'lms:help_page' %}">
+                            <i class="bi bi-info-circle"></i>Help
+                        </a>
+                    </li>
+
+                    <form method="POST" action="{% url 'lms:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-link btn btn-link">Logout</button>
+                    </form>
+                </ul>
+            </div>
+
+        <!--Main content-->
+        <div class="flex-grow-1 p-4">
+                {% block content %}{% endblock %}
+        </div>
+
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

@@ -1,0 +1,186 @@
+{% extends "lms/student/base.html" %}
+  {% block title %}Student Dashboard{% endblock %}
+  {% block content %}
+    {% load static %}
+
+     <section id="intro" class="dashboard-section">
+            <div class="container-lg">
+                <div class="row justify-content-center align-items-center">
+                    <div class="col-md-5 text-center text-md-start">
+                        <h1>
+                            <div class="display-2" text="#212529"> Welcome back,</div>
+                            <div class="display-5 text-muted">{{ student.first_name }} {{ student.last_name }}</div>
+                        </h1>
+                        <a href="#courses" class="btn btn-lg">Your Courses</a>
+                    </div>
+
+                    <div class="col-md-5 text-center d-none d-md-block">
+                        <img class="img-fluid" src="{% static '/lms/images/white_logo.png' %}" alt="Dalewares College Logo" height="40" class="me-2">
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+       
+
+        <!-- Announcements Section -->
+        <section id = "announcements" class="dashboard-section mt-5 bg-light">
+            <div class="container-lg">
+                <div class="text-center">
+                    <h2 class="section-title"><i class="bi bi-megaphone"></i>Announcements</h2> 
+                </div>
+                <div class="d-flex gap-3 overflow-auto pb-2 announcement-scroll-wrapper">
+                    {% for announcement in announcements %}
+                    <div class="announcement-card card shadow-sm mb-3 col-md-6 col-lg-4">
+                        <div class="card-body">
+                            <div class="card-title">
+                                <strong>{{ announcement.title }}</strong>
+                            </div>
+                            <h5 class="card-title">By: {{ announcement.created_by}}</h5>
+                            <p class="card-text text-muted small mb-2">{{ announcement.message}}</p>
+                            <small class="text-muted">{{ announcement.created_at|date:"M d. Y" }}</small>
+                        </div>
+                    </div>
+                    {% empty %}
+                        <p class="text-muted">No announcements at the moment</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>    
+            
+
+        
+
+        <!-- Courses / Enrollments Section -->
+        <section id = "courses" class="dashboard-section mt-5">
+            <div class="container-lg">
+                <div class="text-center">
+                    <h2 class="section-title"><i class="bi bi-mortarboard"></i>Current Courses </h2>                    
+                </div>
+                <div class="d-flex gap-3 overflow-auto pb-2 course-scroll-wrapper">
+                    {% for enrollment in enrollments %}
+                    <div class="course-card card shadow-sm mb-3 col-md-6 col-lg-4">
+                        <img src="{% static 'lms/images/card-image.jfif' %}" class="card-img-top" alt="Course image">
+                        <div class ="card-body">
+                            <h5 class="card-title">{{ enrollment.course_offering.course.title }}</h5>
+                            <p class="card-text text-muted mb-1"> {{ enrollment.course_offering.course.code }}</p>
+                            <p class="card-text text-muted mb-1"> {{ enrollment.course_offering.lecturer }}</p>
+                            <a href="{% url 'lms:student_course_materials' enrollment.course_offering.id %}" class="btn btn-sm mt-2">View Materials</a>
+                        </div>
+                    </div>
+                    {% empty %}
+                        <p>Not enrolled in any courses</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        
+
+        
+        <!-- Results Section -->
+        <section id = "results" class="dashboard-section bg-light">
+            <div class="text-center">
+                <h2 class="section-title"><i class="bi bi-bar-chart-line"></i>Academic Performance</h2> 
+            </div>
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <div class="d-flex gap-4 mb-2">
+                        <div>
+                            <small class="text-muted">GPA</small>
+                            <h4>{{ gpa }}</h4>
+                        </div>
+                        <div>
+                            <small class="text-muted">CGPA</small>
+                            <h4>{{ cgpa }}</h4>
+                        </div>
+                    </div>    
+                    <button class="btn btn-link p-0" data-bs-toggle="collapse" data-bs-target="#resultsCollapse">View Results</button>
+
+                </div>
+            </div>
+        
+            <div class="collapse" id="resultsCollapse">
+                <div class="card card-body">
+                    {% for result in results %}
+                    <div class="d-flex justify-content-between border-bottom py-2">
+                        <span>{{ result.enrollment.course_offering.course.title }}</span>
+                        <span class="result-score">{{ result.score }}</span>
+                        <span>{{ result.grade }}</span>
+                    </div>
+                     {% empty %}
+                        <p class="text-muted">No results available.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="dashboard-section">
+            <div class="container-lg">
+            <div class="text-center">
+                <h2 class="section-title">Support and Enquiries</h2>
+                <i class="bi bi-headset"></i>
+                <p class="lead">Have any questions? Fill this form to contact a school administrator...</p>
+            </div>
+
+            <div class="row justify-content-center my-5">
+                <div class="col-lg-6">
+                <form method="POST" action="{% url 'lms:student_dashboard' %}">
+                {% csrf_token %}
+                    <label for="email" class="form-label">Email address:</label>
+                    <div class="mb-4 input-group">
+                    <span class="input-group-text">
+                        <i class="bi bi-envelope-fill"></i>
+                    </span>
+                    <input type="email" class="form-control" id="email" placeholder="e.g mario@example.com">
+                    <!--tooltip ps. whether an input group text is before or after the input tag determines if it is placed to the right or left of the input box-->
+                    <span class="input-group-text">
+                        <span class="tt" data-bs-placement="bottom" title="Enter an email address we can reply to">
+                        <i class="bi bi-question-circle text-muted"></i>
+                        </span>
+                    </span>
+                    </div>
+
+                    <label for="name" class="form-label">Name:</label>
+                    <div class="mb-4 input-group">
+                    <span class="input-group-text">
+                        <i class="bi bi-person-fill"></i>
+                    </span>
+                    <input type="text" class="form-control" id="name">
+                    <!--tooltip-->
+                    <span class="input-group-text">
+                        <span class="tt" data-bs-placement="bottom" title="Enter your name">
+                        <i class="bi bi-question-circle text-muted"></i>
+                        </span>
+                    </span>
+                    </div>
+
+                    <label for="subject" class="form-label">What is your question about?</label>
+                    <div class="mb-4 input-group">
+                    <span class="input-group-text"> 
+                        <i class="bi bi-chat-right-dots-fill"></i>
+                    </span>
+                    <select class="form-select" id="subject" name="subject">
+                    <option value="pricing" selected>Courses</option>
+                    <option value="content">Results</option>
+                    <option value="other">Other query</option>
+                    </select>
+                    </div>
+
+                    <div class="form-floating mb-4 mt-5">
+                    <textarea id="query" class="form-control" name="message" style="height: 140px;"></textarea>
+                    <label for="query">Your query...</label>
+                    </div>
+
+                    <div class="mb-4 text-center">
+                    <button type="submit" class="btn">Submit</button>
+                    </div>
+                </form>
+                </div>
+            </div>
+            </div>
+        </section>
+
+
+  {% endblock %}

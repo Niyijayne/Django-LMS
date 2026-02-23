@@ -1,0 +1,42 @@
+{% extends "lms/student/base.html" %}
+    {% block title %}Student Dashboard{% endblock %}
+    {% block content %}
+        {% load static %}
+            
+
+        <section id = "materials" class="mt-5">
+            <div class="container-lg">
+                <div class="text-center">
+                    <h2 class="section-title">
+                        {{ course_offering.course.title }}
+                        ({{ course_offering.course.code }})
+                    </h2>
+                </div>
+                <div class="d-flex gap-3 overflow-auto pb-2 materials-scroll-wrapper">
+                    {% for material in materials %}
+                        <div class="materials-card card shadow-sm mb-3 col-md-6 col-lg-4">
+                            <img src="{% static 'lms/images/card-image.jfif' %}" class="card-img-top" alt="Course image">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    {{ material.title }}
+                                </h6>
+
+                                <p class="text-muted small">
+                                    Uploaded {{ material.created_at|date:"M d, Y" }}
+                                </p>
+                            </div>
+
+                            <div class="card-footer bg-white">
+                                <a href="{% url 'lms:download_material' material.id %}"class="btn btn-sm">
+                                Download
+                                </a>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p>No materials uploaded yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+    {% endblock %}

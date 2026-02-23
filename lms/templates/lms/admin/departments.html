@@ -1,0 +1,43 @@
+{% extends "lms/admin/base.html" %}
+
+{% block content %}
+    <div class="container-fluid">
+        <h3 class="mb-4">Departments</h3>
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5>Add Department</h5>
+                <form method="POST">
+                {% csrf_token %}
+                    <input type="text" name="name" class="form-control mb-3" placeholder="Department Name" required>
+                    <button class="btn">Add Department</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h5>All Departments</h5>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for department in departments %}
+                            <tr>
+                                <td>{{ department.name }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td>No departments available</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+

@@ -1,0 +1,28 @@
+{% extends "lms/admin/base.html" %}
+
+{% block content %}
+    <h2>Student Support Detail</h2>
+
+    <p><strong>Student:</strong> {{ support_request.student.user.username }}</p>
+    <p><strong>Subject:</strong> {{ support_request.subject }}</p>
+    <p><strong>Date:</strong> {{ support_request.submitted_at }}</p>
+    <hr>
+
+    <p><strong>Message:</strong> {{ support_request.message }}</p>
+    <hr>
+
+    <p><strong>Status:</strong> {{ support_request.status }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <label>Update Status:</label>
+        <select name="status">
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Closed">Closed</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Update</button>
+    </form>
+
+    <a href="{% url 'lms:admin_support_requests' %}">Back to List</a>
+{% endblock %}

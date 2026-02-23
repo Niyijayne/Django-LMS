@@ -1,0 +1,51 @@
+{% extends "lms/admin/base.html" %}
+
+{% block content %}
+    <div class="container-fluid">
+        <h3 class="mb-4">Support Requests</h3>
+        <div class="card">
+            <div class="card-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Subject</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in requests %}
+                            <tr>
+                                <td>{{ req.student.user.username }}</td>
+                                <td>{{ req.subject }}</td>
+                                <td>
+                                    {% if req.is_resolved %}
+                                        <span class="text-success">Resolved</span>
+                                    {% else %}
+                                        <span class="text-danger">Pending</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ req.submitted_at }}</td>
+                                <td>
+                                    {% if not req.is_resolved %}
+                                        <a href="{% url 'lms:support_request_detail' req.id %}" class="btn btn-sm btn-success">Resolve</a>
+                                    {% else %}
+                                        <span class="text-success">Resolved</span>
+                                    {% endif %}
+                                </td>
+
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4">No support requests yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    
+{% endblock %}

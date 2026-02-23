@@ -1,0 +1,66 @@
+{% extends "lms/admin/base.html" %}
+
+{% block content %}
+    <div class="container-fluid">
+        <h3 class="mb-4">Course Offerings</h3>
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5>Add Course Offering</h5>
+                <form method="POST">
+                {% csrf_token %}
+                    <select name="course" class="form-select mb-2" required>
+                        <option value="">Select Course</option>
+                        {% for course in courses %}
+                            <option value="{{ course.id }}">{{ course.title }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <select name="session" class="form-select mb-2" required>
+                        <option value="">Select Session</option>
+                        {% for session in sessions %}
+                            <option value="{{ session.id }}">{{ session.session }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <select name="lecturer" class="form-select mb-3" required>
+                        <option value="">Select Lecturer</option>
+                        {% for lecturer in lecturers %}
+                            <option value="{{ lecturer.id }}">{{ lecturer.username }}</option>
+                        {% endfor %}
+                    </select>
+            
+                    <button class="btn btn-primary">Add Offering</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h5>All Offerings</h5>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Session</th>
+                            <th>Lecturer</th>
+                        </tr>
+                    </thead>
+                    
+                    <tbody>
+                        {% for offering in offerings %}
+                            <tr>
+                                <td>{{ offering.course.title }}</td>
+                                <td>{{ offering.session.name }}</td>
+                                <td>{{ offering.lecturer.username }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="3">No offerings available</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

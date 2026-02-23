@@ -1,0 +1,50 @@
+<html lang="en">
+    <head>
+        {% load static %}
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width", initial-scale="1.0">
+
+        <title>{% block title %}Student Dashboard{% endblock %}</title>
+
+        <!--Bootstrap CSS-->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+        {% block content %}
+            <div class="container mt-4">
+                <h3>System Help Guide</h3>
+
+                <hr>
+                {% if role == "admin" %}
+                    <h5>For Admin</h5>
+                    <ul>
+                        <li>Create academic sessions</li>
+                        <li>Add departments and courses</li>
+                        <li>Assign lecturers to course offerings</li>
+                        <li>View support requests</li>
+                    </ul>
+
+                {% elif role == "lecturer" %}
+                    <h5>For Lecturers</h5>
+                    <ul>
+                        <li>Upload course materials</li>
+                        <li>Add student results</li>
+                        <li>Manage course offerings</li>
+                    </ul>
+
+                {% else %}
+                    <h5>For Students</h5>
+                    <ul>
+                        <li>View enrolled courses from dashboard</li>
+                        <li>Download course materials</li>
+                        <li>View results under Results section</li>
+                        <li>Submit support request under Support</li>
+                    </ul>
+                {% endif %}
+    
+            </div>
+        {% endblock %}
+    </body>

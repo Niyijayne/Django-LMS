@@ -1,0 +1,70 @@
+{% extends "lms/lecturer/base.html" %}
+{% block title %}Material Upload{% endblock %}
+
+    {% block content %}
+        {% load static %}
+        <div class="container-fluid py-4">
+            <!-- Header -->
+            <div class="mb-4">
+                <h4 class="fw-bold mb-1">Upload Material</h4>
+                <small class="text-muted">
+                    {{ course_offering.course.title }} —
+                    {{ course_offering.course.code }} <br>
+                    {{ course_offering.session.session }}
+                    {{ course_offering.get_semester_display }}
+                </small>
+            </div>
+
+            <!-- Upload card -->
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body">
+                            <form method="post" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <!-- Title -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">
+                                        Material Title
+                                    </label>
+                                    {{ form.title }}
+                                    {% if form.title.errors %}
+                                        <div class="text-danger small">
+                                            {{ form.title.errors }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <!-- File -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">
+                                        File
+                                    </label>
+                                    {{ form.file }}
+                                    {% if form.file.errors %}
+                                        <div class="text-danger small">
+                                            {{ form.file.errors }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Buttons -->
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn">
+                                        Upload
+                                    </button>
+                                    <a href="{% url 'lms:lecturer_course_materials' course_offering.id %}" class="btn btn-outline">
+                                        Cancel
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {% endblock %}
+
+
+
+    

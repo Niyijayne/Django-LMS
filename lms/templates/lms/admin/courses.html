@@ -1,0 +1,58 @@
+{% extends "lms/admin/base.html" %}
+
+{% block title %}Courses{% endblock %}
+
+{% block content %}
+    <div class="container-fluid">
+        <h3 class="mb-4">Courses</h3>
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5>Add Course</h5>
+                <form method="POST">
+                {% csrf_token %}
+                    <input type="text" name="title" class="form-control mb-2" placeholder="Course Title" required>
+                    <input type="text" name="code" class="form-control mb-2" placeholder="Course Code" required>
+                    <input type="number" name="unit" class="form-control mb-2" placeholder="Course Unit" required>
+                    <select name="department" class="form-select mb-3" required>
+                        <option value="">Select Department</option>
+                        {% for department in departments %}
+                            <option value="{{ department.id }}">{{ department.name }}</option>
+                        {% endfor %}
+                    </select>
+                    <button class="btn btn-primary" type="submit">Add Course</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+            <h5>All Courses</h5>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Title</th>
+                        <th>Unit</th>
+                        <th>Department</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for course in courses %}
+                        <tr>
+                            <td>{{ course.code }}</td>
+                            <td>{{ course.title }}</td>
+                            <td>{{ course.unit }}</td>
+                            <td>{{ course.department.name }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4">No courses available</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+{% endblock %}
