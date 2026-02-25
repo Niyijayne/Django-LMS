@@ -35,7 +35,7 @@ class AcademicSession(models.Model):
     class Meta: unique_together = ('session', 'level', 'semester')
 
     def __str__(self):
-        return f"{self.session} - {self.level} - {self.semester}"
+        return f"{self.session} - {self.get_level_display()} - {self.get_semester_display()}"
 
 
 # Extends default Django User model to store roles: Admin, Studnet and Lecturer
@@ -68,7 +68,7 @@ class Profile(models.Model):
 # Linked to the user model
 class Student(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
-    matric_number = models.CharField(max_length=20, unique=True)
+    matric_number = models.CharField(max_length=20, unique=True, blank=True, null=True)
     first_name = models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
     middle_name = models.CharField(max_length=100, blank=True)

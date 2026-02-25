@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width", initial-scale="1.0">
 
-        <title>{% block title %}Student Dashboard{% endblock %}</title>
+        <title>{% block title %}Help Guide{% endblock %}</title>
 
         <!--Bootstrap CSS-->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
@@ -19,29 +19,235 @@
 
                 <hr>
                 {% if role == "admin" %}
-                    <h5>For Admin</h5>
+                    <h2>Introduction</h2>
+                    <p>The Admin Dashboard provides a central interface to manage the Learning Management System (LMS). Through this dashboard, administrators can manage users, courses, academic sessions, departments, announcements, and enroll students in courses. </p>
+                    <hr>
+                    <h2>Role Access & Capabilities</h2>
                     <ul>
-                        <li>Create academic sessions</li>
-                        <li>Add departments and courses</li>
-                        <li>Assign lecturers to course offerings</li>
-                        <li>View support requests</li>
+                        <li>Admin : Full access to all modules, including adding/updating users, managing courses, sessions, and announcements.</li>
+                        <li>Lecturer: Can upload course materials, manage results for students in their courses, and view student information for their department.</li>
+                        <li>Student : Can view results, enrolled courses, and access learning materials.</li>
                     </ul>
+                    
+                    <hr>
+                    
+                    <h2>Dashboard</h2>
+                    
+                    <p>The main dashboard provides quick access buttons for:</p>
+                    
+                    <ul>
+                        <li>Manage Courses: view and add courses.</li>
+                        <li>Manage Students: view and add student records.</li>
+                        <li>Manage Lecturers: view and add lecturer accounts.</li>
+                        <li>Manage Sessions: set up academic sessions.</li>
+                    </ul>
+
+                    <hr>
+                    
+                    <h2>Sidebar Navigation</h2>
+                    
+                    <p>The sidebar provides links to all major admin pages:</p>
+                    <ul>
+                        <li>Users: Add and list system users. Student-specific fields (Matric Number, Department) only appear when the role is Student.</li>
+                        <li>Courses: Add and list courses.</li>
+                        <li>Session: Add and list academic sessions.</li>
+                        <li>Announcements: Create and view announcements.</li>
+                        <li>Course Offerings: Add course offerings for a specific session and semester. Includes an Enrollment function to assign students to course offerings via a select field.</li>
+                        <li>Departments: Add and list academic departments.</li>
+                    </ul>
+                    
+                    <hr>
+                    <h2>User Management: Step-by-Step</h2>
+                    <ol>
+                        <li>Navigate to Users in the sidebar.</li>
+                        <li>Click Add User.</li>
+                        <li>Fill in:</li>
+                        <ul>
+                            <li>Username
+                            <li>Email</li>
+                            <li>Password</li>
+                            <li>Role (Student, Lecturer, Admin)</li>
+                        </ul>
+                        
+                        
+                        <li>If role = Student, fill in:</li>
+                        <ul>
+                            <li>Full Name (split automatically into first and last name)</li>
+                            <li>Matriculation Number</li>
+                            <li>Department</li>
+                        </ul>
+                        
+                        <li>Click Create User.</li>
+                        
+                        <li>Confirm the user appears in the user list.</li>
+                    </ol>
+                    
+                    <h2>Tips:</h2>
+                    
+                    <ul>
+                    <li>Student-only fields are only required if the role is student. </li>
+                    <li>Passwords must be entered correctly, empty passwords will prevent user creation.</li>
+                    </ul>
+                    
+                    <h2>Managing Students, Courses, and Enrollments</h2>
+                    <ul>
+                        <li>: Add or edit student information. Only student roles can have Matric Number and Department assigned.</li>
+                        <li>Courses: Add new courses, assign to departments, and optionally link lecturers.</li>
+                        <li>Course Offerings: Add offerings for a session and semester. Use the enrollment feature to assign students to offerings from a dropdown.</li>
+                        <li>Results: Lecturers can add student scores and transcripts, which calculate grades and GPA automatically.</li>
+                    </ul>
+                    
+                    <hr>
+                    
+                    <h2>Announcements</h2>
+                    <ul>
+                        <li>Create messages visible to students and lecturers for updates or academic news.</li>
+                        <li>Announcements can be linked to a specific session or be general.</li>
+                    </ul>
+                    
+                
+                    <hr>
+                    
+                    <h2>Tips & Common Issues</h2>
+                    <ul>
+                        <li>User creation refreshes → Usually caused by missing student fields for student roles. Ensure all required fields are filled.</li>
+                        <li>Full Name handling → The system splits the full name into first and last name automatically.</li>
+                        <li>Only relevant fields appear based on user role.</li>
+                    </ul>
+                    
+                    <hr>
+                    <h2>Support</h2>
+                    
+                    <p>For additional help or troubleshooting, visit Django admin panel at http://127.0.0.1:8000/admin/ or refer to the project repository on GitHub</p>
 
                 {% elif role == "lecturer" %}
-                    <h5>For Lecturers</h5>
-                    <ul>
-                        <li>Upload course materials</li>
-                        <li>Add student results</li>
-                        <li>Manage course offerings</li>
-                    </ul>
+                    <h3>Introduction</h3>
+
+                    <p>The Lecturer Dashboard provides a single-page overview of all your courses, academic statistics, and management tools. It allows lecturers to quickly manage courses, upload materials, enter results, and monitor student engagement.</p>
+
+                    <hr>
+
+                    <h2>Dashboard Sections</h2>
+                    <hr>
+                        <h2>Your Courses</h2>
+                            <ul>
+                                <li>Click the Your Courses button in the intro section to see all courses you teach.</li>
+                                <li>Each course card includes three action buttons:</li>
+                                <ul>
+                                    <li>Add Materials: Upload lecture notes, assignments, or additional resources for the course offering.</li>
+                                    <li>Add Results: Enter student scores for enrolled students using a form. Grades and GPA are automatically calculated.</li>
+                                    <li>View Materials: View and download all materials uploaded for the course.</li>
+                                </ul>
+                            </ul>
+                            <h2>Tips:</h2>
+                            <ul>
+                                <li>Materials uploaded via the View Materials page are downloadable by students.</li>
+                                <li>Always verify that you select the correct course offering and semester when uploading materials or results.</li>
+                            </ul>
+                            <hr>
+
+                        <h2>Stats Section</h2>
+                            <p>Provides at-a-glance metrics in cards:</p>
+                            <ul>
+                                <li>Courses Taught: Number of courses you are teaching this session.</li>
+                                <li>Students Enrolled: Total number of students enrolled in your courses.</li>
+                                <li>Materials Uploaded: Number of learning materials uploaded across your courses.</li>
+                            </ul>
+                            <h2>Tips:</h2>
+                            <p>This section helps you quickly assess your workload and engagement.</p>
+
+                            <hr>
+                        <h2>Course Management</h2>
+                            <p>Each course listed in the courses section includes the same three buttons (Add Materials, Add Results, View Materials).</p>
+                            <ul>
+                                <li>Add Materials: Opens a form to upload course files.</li>
+                                <li>Add Results: Opens a form to submit or update student scores and grades.</li>
+                                <li>View Materials: Opens a page displaying all uploaded materials, which can be downloaded by students.</li>
+                            </ul>
+                            <h2>Tips:</h2>
+                            <ul>
+                                <li>Ensure files are correctly named and relevant to the course offering.</li>
+                                <li>Double-check student enrollment before submitting results.</li>
+                                <li>Use the course-specific buttons to avoid uploading materials or results to the wrong course.</li>
+                            </ul>
+                            <hr>
+                        <h2>General Tips</h2>
+                        <ul>
+                            <li>All courses and stats are displayed on one page for easy navigation.</li>
+                            <li>Use the intro Your Courses button for a quick jump to detailed course management.</li>
+                            <li>The dashboard ensures only relevant courses, students, and materials are displayed based on your assignments.</li>
+                            <li>Forms and download links are role-restricted; only lecturers assigned to a course can upload materials or submit results.</li>
+                        </ul>
+                    
+                    
 
                 {% else %}
-                    <h5>For Students</h5>
+                    <h2>Introduction</h2>
+
+                    <p>
+                        The Student Dashboard provides a single-page overview of your courses, academic performance, announcements, and support features. It is designed to give students quick access to all essential information and actions in one place.
+                    </p>
+
+                    <hr>
+
+                    <h2>Dashboard Sections</h2>
+                    <hr>
+                    <h2>Your Courses</h2></li>
+                            <ul>
+                                <li>Click the Your Courses button to view all courses you are enrolled in for the current session.</li>
+                                <li>Each course card includes a View Materials button that leads to the Course Materials Page, where all materials uploaded by the lecturer for that course offering are listed.</li>
+                            </ul>
+                            <h2>Tips</h2>
+                            <ul>
+                                <li>Course materials may include lecture notes, assignments, or additional resources.</li>
+                                <li>Materials are organized by upload date for easy access.</li>
+                            </ul>
+                            <hr>
+                    <h2>Announcements</h2>
+                            <ul>
+                                <li>The Announcements section displays general academic updates and messages from the administration.</li>
+                                <li>Announcements may be session-specific or general.</li>
+                            </ul>
+                            <h2>Tips</h2>
+                            <p>Check announcements regularly to stay updated on deadlines, events, or academic notices.</p>
+                            <hr>
+                    <h2>Academic Performance</h2>
+                            <ul>
+                                <li>Displays your GPA and CGPA at a glance.</li>
+
+                                <li>Click View Results to see detailed course results including:</li>
+                                <ul>
+                                    <li>Course title</li>
+                                    <li>Score</li>
+                                    <li>Grade</li>
+                                </ul>
+                            </ul>
+                            <h2>Tips</h2>
+                            <ul>
+                                <li>Grades and GPA are automatically calculated from submitted results.</li>
+                                <li>CGPA reflects cumulative performance across all sessions.</li>
+                            </ul>
+                            <hr>
+                    <h2>Support Requests</h2>
+
+                        <ul>
+                            <li>Submit any issues, complaints, or academic queries to the administration via the Support Request Form.</li>
+                            <li>Fill in the subject and message, then click Submit.</li>
+                            <li>Status updates from the administration will be reflected in your dashboard once responded to.</li>
+                        </ul>
+                        <h2>Tips</h2>
+                        <ul>
+                            <li>Keep your messages clear and concise.</li>
+                            <li>Check the dashboard periodically for responses to your requests.</li>
+                        </ul>
+                    
+                    <hr>
+
+                    <h2>General Tips</h2>
                     <ul>
-                        <li>View enrolled courses from dashboard</li>
-                        <li>Download course materials</li>
-                        <li>View results under Results section</li>
-                        <li>Submit support request under Support</li>
+                        <li>All dashboard features are accessible from a single page; scroll through sections for quick access.</li>
+                        <li>Buttons such as View Materials or View Results open detailed pages without leaving the dashboard context.</li>
+                        <li>Ensure your profile information (e.g., matric number, department) is up to date to avoid errors when accessing courses or results.</li>
                     </ul>
                 {% endif %}
     

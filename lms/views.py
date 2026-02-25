@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.http import Http404, FileResponse, HttpResponseForbidden, HttpResponse
 from .models import Material, Enrollment, Student, Result, Announcement, Course, User, AcademicSession, Profile, CourseOffering, SupportRequest, Department
-from lms.services.gpa import calculate_gpa, calculate_cgpa, get_remark 
+from lms.services.gpa import calculate_gpa, calculate_cgpa
 from .forms import MaterialForm
 from django.contrib.auth import authenticate, login, get_user_model
 
@@ -150,7 +150,6 @@ def student_dashboard(request):
     if current_session:
          gpa=calculate_gpa(student, current_session)
          cgpa = calculate_cgpa(student)
-         remark = get_remark(cgpa)
     else:
         gpa = None
         cgpa = None
@@ -185,7 +184,6 @@ def student_dashboard(request):
         'materials': materials,
         'gpa': gpa,
         'cgpa': cgpa,
-        'remark': remark,
         'announcements': announcements,
         "requests": requests
     }
@@ -411,9 +409,15 @@ def admin_sessions(request):
 
     # Create new academic session
     if request.method == "POST":
-        name = request.POST.get("name")
-        if name:
-            AcademicSession.objects.create(name=name)
+        session = request.POST.get("session")
+        level = request.POST.get("level")
+        semester = request.POST.get("semester")
+        if session and level and semester:
+            AcademicSession.objects.create(
+                session=session,
+                level=level,
+                semester=semester
+            )
         return redirect("lms:admin_sessions")
 
     #list current sessions
@@ -482,8 +486,9 @@ def admin_courses(request):
 @login_required
 @user_passes_test(is_admin)
 def admin_course_offerings(request):
-    #create course offering
-    if request.method == "POST":
+
+    # CREATE COURSE OFFERING
+    if request.method == "POST" and request.POST.get("action") == "add_offering":
         course_id = request.POST.get("course")
         session_id = request.POST.get("session")
         lecturer_id = request.POST.get("lecturer")
@@ -497,7 +502,29 @@ def admin_course_offerings(request):
 
         return redirect("lms:admin_course_offerings")
 
-    #list course offerings, sessions and lecturers
+    # ENROLL STUDENT
+    if request.method == "POST" and request.POST.get("action") == "enroll_student":
+        student_id = request.POST.get("student")
+        offering_id = request.POST.get("offering")
+
+        if student_id and offering_id:
+            offering = CourseOffering.objects.get(id=offering_id)
+
+            # prevent duplicate enrollment
+            if not Enrollment.objects.filter(
+                student_id=student_id,
+                course_offering=offering
+            ).exists():
+
+                Enrollment.objects.create(
+                    student_id=student_id,
+                    course_offering=offering,
+                    session=offering.session
+                )
+
+        return redirect("lms:admin_course_offerings")
+
+    # LIST DATA
     offerings = CourseOffering.objects.select_related(
         "course", "session", "lecturer"
     ).all()
@@ -505,12 +532,19 @@ def admin_course_offerings(request):
     courses = Course.objects.all()
     sessions = AcademicSession.objects.all()
     lecturers = User.objects.filter(is_staff=True)
+    students = Student.objects.all()
+
+    enrollments = Enrollment.objects.select_related(
+        "student", "course_offering"
+    )
 
     return render(request, "lms/admin/course_offerings.html", {
         "offerings": offerings,
         "courses": courses,
         "sessions": sessions,
-        "lecturers": lecturers
+        "lecturers": lecturers,
+        "students": students,
+        "enrollments": enrollments
     })
 
 
@@ -576,9 +610,27 @@ def admin_users(request):
         
         #create profile
         Profile.objects.create(user=user, role=role)
-        if role == "student" and department_id:
+        if role == "student":
+            full_name = request.POST.get("full_name", "").strip()
+            matric_number = request.POST.get("matric_number", "").strip()
+            department_id = request.POST.get("department")
+
+            if not full_name or not matric_number or not department_id:
+                user.delete()
+                return redirect("lms:admin_users")
+
+            first_name, *last_name = full_name.split(" ", 1)
+            last_name = last_name[0] if last_name else ""
             department = Department.objects.get(id=department_id)
-            Student.objects.create(user=user, full_name=full_name, matric_number=matric_number,department=department)
+
+            Student.objects.create(
+                user=user,
+                first_name=first_name,
+                last_name=last_name,
+                matric_number=matric_number,
+                department=department
+            )
+        
         return redirect("lms:admin_users")   
     
     context = {

@@ -6,7 +6,7 @@
             <div class="card mb-4">
             <div class="card-body">
                 <h5>Add Users</h5>
-                <form method=”POST”>
+                <form method="POST">
                 {% csrf_token %}
 
                 <input name="username" type="text" class="form-control mb-2" placeholder="Username" required>
@@ -21,9 +21,9 @@
 
                 <!--Student only fields-->
                 <input name="full_name" type="text" class="form-control mb-2" placeholder="Full Name" required>
-                <input name="matric_number" type="number" class="form-control mb-2" placeholder="Matriculation Number" required>
+                <input name="matric_number" type="text" class="form-control mb-2" placeholder="Matriculation Number">
 
-                <select name="department" class="form-select mb-3" required>
+                <select name="department" class="form-select mb-3">
                     {% for dept in departments %}
                         <option value="{{ dept.id }}">{{ dept.name }}</option>
                     {% endfor %}

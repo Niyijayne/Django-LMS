@@ -13,7 +13,21 @@
                 <form method="POST">
                 {% csrf_token %}
                     <div class="mb-3">
-                        <input type="text" name="name" class="form-control" placeholder="Session Name" required>
+                        <input type="text" name="session" class="form-control mb-3" placeholder="Session Name" required>
+
+                        <select name=level class="form-select mb-3" required>
+                            <option value=1>ND1</option>
+                            <option value=2>ND2</option>
+                            <option value=3>HND1</option>
+                            <option value=4>HND2</option>
+                        </select>
+
+                        <select name=semester class="form-select mb-3" required>
+                            <option value=1>First Semester</option>
+                            <option value=2>Second Semester</option>
+                        </select>
+
+
                     </div>
                     <button type="submit" class="btn">Add Session</button>
                 </form>
@@ -28,6 +42,9 @@
                     <thead>
                         <tr>
                             <th>Name</th>
+                            <th>Level</th>
+                            <th>Semester</th>
+                            <th>Current</th>
                         </tr>
                     </thead>
 
@@ -35,6 +52,9 @@
                         {% for session in sessions %}
                             <tr>
                                 <td>{{ session.session }}</td>
+                                <td>{{ session.get_level_display }}</td>
+                                <td>{{ session.get_semester_display }}</td>
+                                <td>{{session.is_current}}</td>
                             </tr>
                         {% empty %}
                             <tr>

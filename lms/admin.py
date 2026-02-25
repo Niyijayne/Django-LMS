@@ -1,4 +1,6 @@
 from django.contrib import admin
+from django.contrib.auth.models import User
+from django.contrib.auth.admin import UserAdmin
 from .models import Department, AcademicSession, Student, Profile, Course, Enrollment, Result, Material, Announcement, CourseOffering, SupportRequest
 
 
@@ -47,3 +49,10 @@ class ResultsAdmin(admin.ModelAdmin):
 
 admin.site.register(Material)
 admin.site.register(Announcement)
+
+class StudentInline(admin.StackedInline):
+    model = Student
+    can_delete = False
+
+admin.site.unregister(User)
+admin.site.register(User)
